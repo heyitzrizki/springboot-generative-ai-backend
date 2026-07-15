@@ -1,0 +1,41 @@
+spring:
+  application:
+    name: springboot-generative-ai-backend
+  config:
+    import: optional:file:.env[.properties]
+  profiles:
+    default: local
+  jpa:
+    open-in-view: false
+
+server:
+  port: ${SERVER_PORT:8080}
+
+ai:
+  backend:
+    gemini:
+      api-key: ${GEMINI_API_KEY:}
+      model: ${GEMINI_MODEL:gemini-2.5-flash}
+      base-url: ${GEMINI_BASE_URL:https://generativelanguage.googleapis.com}
+    allowed-models: ${GEMINI_ALLOWED_MODELS:gemini-2.5-flash,gemini-3.5-flash,gemini-flash-latest}
+    max-history-messages: ${MAX_HISTORY_MESSAGES:20}
+    connect-timeout-ms: ${AI_CONNECT_TIMEOUT_MS:3000}
+    read-timeout-ms: ${AI_READ_TIMEOUT_MS:30000}
+
+management:
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      show-details: never
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+springdoc:
+  show-actuator: true
+
+logging:
+  pattern:
+    level: "%5p [requestId:%X{requestId:-}]"
